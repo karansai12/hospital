@@ -24,6 +24,7 @@ export default async function Navbar() {
             <>
               <Link href={home} className="underline">{user.name ?? "My account"}</Link>
                {user.role === "ADMIN" && <Link href="/admin/approvals" className="underline">Approvals</Link>}
+               {user.role === "PATIENT" && <Link href="/my-appointments" className="underline">My Appointments</Link>}
               <LogoutButton />
             </>
           ) : (
