@@ -57,8 +57,8 @@ export function AppointmentActions({ id, doctorId }: { id: string; doctorId: str
     const data = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) {
+      if (res.status === 409) await loadSlots(date);
       setError(data.error ?? "Something went wrong");
-      if (res.status === 409) loadSlots(date);
       return;
     }
     router.refresh();
