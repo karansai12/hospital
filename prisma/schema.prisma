@@ -39,8 +39,11 @@ model User {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   doctorProfile Doctor?
+  hospitalId    String
+  hospital Hospital? @relation(fields:[hospitalId],references:[id])
 
-  @@map("users")
+  @@map("users")   
+  @@index([hospitalId])
 }
 
 model Hospital {
@@ -55,6 +58,7 @@ model Hospital {
   doctors   Doctor[]
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
+    staff User[]
 
   @@index([city])
   @@map("hospitals")
