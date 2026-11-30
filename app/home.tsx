@@ -1,13 +1,13 @@
-"use client";
+import Link from "next/link";
 
-const HomePage = () => {
-    
-    return (
-        <header>
-            <h1>Welcome to My App</h1>
-            <p>This is the home page of my Next.js application. Login or Signup to get started.</p>
-        </header>
-    )
-}
+const HomePage = () => (
+  <header className="space-y-4 text-center">
+    <h1 className="text-3xl font-semibold">Book a doctor without the waiting</h1>
+    <p className="text-muted-foreground">Choose a doctor, pick a time, and skip the queue.</p>
+    <Link href="/doctors" className="inline-block rounded-md bg-gray-800 px-4 py-2 text-white">
+      Find a doctor
+    </Link>
+  </header>
+);
 
 export default HomePage;
